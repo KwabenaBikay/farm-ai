@@ -28,7 +28,8 @@ export default function ScanTab() {
             const base64Image = await readFileAsDataURL(file);
             setPreview(base64Image);
 
-            // 2. Compress thumbnail for localStorage
+            // 2. Compress image for the API (max 1000px) and thumbnail for localStorage
+            const apiImage = await compressImage(base64Image, 1000);
             const thumbnail = await compressImage(base64Image, 180);
 
             // 3. Send to Backend
@@ -41,7 +42,7 @@ export default function ScanTab() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ 
-                    image: base64Image, 
+                    image: apiImage, 
                     profile: userProfile
                 }),
             });
