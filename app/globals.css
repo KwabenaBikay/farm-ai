@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F9F8;
+  --foreground: #1a1a1a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --font-sans: var(--font-outfit), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --color-primary-green: #3FAF47;
+  --color-dark-green: #328C38;
+  --color-earth-brown: #7A4F2A;
+  --color-dark-bg: #1a1a1a;
+  --color-app-bg: #F8F9F8;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Map standard Tailwind emerald colors to the customized green theme */
+  --color-emerald-50: #f0fbf1;
+  --color-emerald-100: #dcf5de;
+  --color-emerald-200: #bceabb;
+  --color-emerald-300: #8fd992;
+  --color-emerald-400: #61c565;
+  --color-emerald-500: #3FAF47;
+  --color-emerald-600: #328C38;
+  --color-emerald-700: #29742e;
+  --color-emerald-800: #205c24;
+  --color-emerald-900: #1a471d;
+  --color-emerald-950: #0f2911;
 }
 
 body {
-  background: var(--background);
+  background: var(--color-app-bg);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
