@@ -36,24 +36,34 @@ export default function ScanTab() {
             const savedProfile = localStorage.getItem('farmai_profile');
             const userProfile = savedProfile ? JSON.parse(savedProfile) : null;
 
+            // Crucial Failure Point 1: Strip Data URL prefix before sending raw base64 data
+            let rawBase64Data = apiImage;
+            let mimeType = "image/jpeg";
+            if (rawBase64Data.startsWith("data:")) {
+                const match = rawBase64Data.match(/^data:([^;]+);base64,(.+)$/);
+                if (match) {
+                    mimeType = match[1];
+                    rawBase64Data = match[2];
+                }
+            }
+
             const res = await fetch('/api/analyze', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ 
+                    base64Data: rawBase64Data,
+                    mimeType: mimeType,
                     image: apiImage, 
-                    profile: userProfile
+                    userProfile: userProfile
                 }),
             });
 
-            if (!res.ok) {
-                throw new Error("Failed to analyze image with Gemma AI.");
-            }
+            const data = await res.json().catch(() => ({}));
 
-            const data = await res.json();
-            if (data.error) {
-                throw new Error(data.error);
+            if (!res.ok || data.error) {
+                throw new Error(data.error || "Failed to analyze image with Gemma AI.");
             }
 
             // 4. Process and structure result
@@ -74,6 +84,7 @@ export default function ScanTab() {
                 risk_assessment: data.risk_assessment,
                 affected_bounding_box: data.affected_bounding_box,
                 affected_bounding_boxes: data.affected_bounding_boxes || (data.affected_bounding_box && data.affected_bounding_box.length === 4 ? [data.affected_bounding_box] : []),
+                results: data.results || []
             };
 
             setResult(newResult);
@@ -200,47 +211,39 @@ export default function ScanTab() {
                     <div className="p-6 space-y-6">
                         <div className="grid md:grid-cols-5 gap-6">
                             <div className="md:col-span-2 relative inline-block w-full">
+                                {/* The scanned image */}
                                 <img 
                                     src={preview || result.imageThumbnail} 
-                                    alt="Uploaded crop leaf analysis" 
-                                    className="w-full h-auto block rounded-none border border-stone-100" 
+                                    alt="Scanned crop" 
+                                    className="w-full h-auto object-cover block rounded-none border border-stone-100" 
                                 />
-                                {result.affected_bounding_boxes && result.affected_bounding_boxes.length > 0 ? (
-                                    result.affected_bounding_boxes.map((box, idx) => (
-                                        box && box.length === 4 && (
+                                
+                                {/* The Red Bounding Box Overlay */}
+                                {((result.results && result.results.length > 0) ? result.results : [{ affected_bounding_box: result.affected_bounding_box }]).map((r, idx) => {
+                                    // Check if we have exactly 4 coordinates [ymin, xmin, ymax, xmax]
+                                    if (r.affected_bounding_box && r.affected_bounding_box.length === 4) {
+                                        const [ymin, xmin, ymax, xmax] = r.affected_bounding_box;
+                                        
+                                        return (
                                             <div 
                                                 key={idx}
                                                 className="absolute border-2 border-red-500 bg-red-500/20 pointer-events-none transition-all duration-500 rounded-none"
                                                 style={{
-                                                    top: `${box[0] / 10}%`,
-                                                    left: `${box[1] / 10}%`,
-                                                    height: `${(box[2] - box[0]) / 10}%`,
-                                                    width: `${(box[3] - box[1]) / 10}%`
+                                                    top: `${ymin / 10}%`,
+                                                    left: `${xmin / 10}%`,
+                                                    height: `${(ymax - ymin) / 10}%`,
+                                                    width: `${(xmax - xmin) / 10}%`
                                                 }}
                                             >
+                                                {/* Label positioned just above the box */}
                                                 <span className="absolute -top-6 left-[-2px] bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 whitespace-nowrap shadow-sm rounded-none">
-                                                    Affected Area {result.affected_bounding_boxes && result.affected_bounding_boxes.length > 1 ? `#${idx + 1}` : ''}
+                                                    Disease Detected {result.results && result.results.length > 1 ? `#${idx + 1}` : ''}
                                                 </span>
                                             </div>
-                                        )
-                                    ))
-                                ) : (
-                                    result.affected_bounding_box && result.affected_bounding_box.length === 4 && (
-                                        <div 
-                                            className="absolute border-2 border-red-500 bg-red-500/20 pointer-events-none transition-all duration-500 rounded-none"
-                                            style={{
-                                                top: `${result.affected_bounding_box[0] / 10}%`,
-                                                left: `${result.affected_bounding_box[1] / 10}%`,
-                                                height: `${(result.affected_bounding_box[2] - result.affected_bounding_box[0]) / 10}%`,
-                                                width: `${(result.affected_bounding_box[3] - result.affected_bounding_box[1]) / 10}%`
-                                            }}
-                                        >
-                                            <span className="absolute -top-6 left-[-2px] bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 whitespace-nowrap shadow-sm rounded-none">
-                                                Affected Area
-                                            </span>
-                                        </div>
-                                    )
-                                )}
+                                        );
+                                    }
+                                    return null;
+                                })}
                             </div>
                             <div className="md:col-span-3 flex flex-col justify-center space-y-4">
                                 <div>

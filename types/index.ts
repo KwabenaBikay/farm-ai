@@ -22,6 +22,7 @@ export type ScanResult = {
     };
     affected_bounding_box?: number[];
     affected_bounding_boxes?: number[][];
+    results?: any[];
 };
 
 export type UserProfile = {

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { GoogleGenAI, Type } from "@google/genai";
 
 // Translation helper dictionary for high-quality language fallbacks
 const translations: Record<string, {
@@ -131,8 +132,36 @@ export async function POST(req: Request) {
 
         if (GEMMA_API_KEY) {
             try {
+                // If it is a Google Gemini API Key (which hosts Gemma 4 natively)
+                if (GEMMA_API_KEY.startsWith("AIzaSy") || GEMMA_API_KEY.startsWith("AQ.Ab8")) {
+                    console.log("--- [DEBUG] Querying Google's native Gemma 4 (gemma-4-31b-it) via SDK ---");
+                    const ai = new GoogleGenAI({ apiKey: GEMMA_API_KEY });
+                    const response = await ai.models.generateContent({
+                        model: "gemma-4-31b-it",
+                        contents: prompt,
+                        config: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: Type.OBJECT,
+                                properties: {
+                                    weatherData: { type: Type.STRING },
+                                    pestDiseaseWarnings: { type: Type.ARRAY, items: { type: Type.STRING } },
+                                    plantingRecommendations: { type: Type.ARRAY, items: { type: Type.STRING } }
+                                },
+                                required: ["weatherData", "pestDiseaseWarnings", "plantingRecommendations"]
+                            }
+                        }
+                    });
+
+                    if (response && response.text) {
+                        const jsonMatch = response.text.match(/\{[\s\S]*\}/);
+                        if (jsonMatch) {
+                            apiAdvisory = JSON.parse(jsonMatch[0]);
+                        }
+                    }
+                }
                 // If it is a Groq key, use Groq completions API
-                if (GEMMA_API_KEY.startsWith("gsk_")) {
+                else if (GEMMA_API_KEY.startsWith("gsk_")) {
                     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
                         method: "POST",
                         headers: {
