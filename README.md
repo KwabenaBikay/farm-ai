@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌾 Farm AI — Smart Crop Scan & Advisor
 
-## Getting Started
+> **An AI-powered crop diagnostics platform that scans leaf photos to identify plant diseases and deliver targeted treatment blueprints.**
 
-First, run the development server:
+Farm AI utilizes advanced Vision AI to put an expert agronomist in every farmer's pocket, helping protect crops and optimize yields.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 📸 **AI Crop Scanner:** Instant recognition of crop types and possible leaf diseases.
+- 🔴 **Responsive Bounding Box Overlay:** Highlights the exact infection spots on the leaf using dynamic coordinate mapping.
+- 🧠 **Gemma 4 Advisory Engine:** Custom daily agronomic weather advisories and planting recommendations powered by a native **Gemma 4** (`gemma-4-31b-it`) model.
+- 📊 **Scan History & Trends:** Logs past diagnoses to track crop health trends over time.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠️ Technology Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework:** Next.js 16 (App Router) & React 19
+- **Language:** TypeScript
+- **Styling:** Vanilla CSS & Tailwind CSS
+- **AI Integration:** Google GenAI Node.js SDK (`@google/genai`)
+- **Primary AI Models:** Gemini 3.5 Flash & Gemma 4 (`gemma-4-31b-it`)
+- **Weather Data:** Open-Meteo API integration
