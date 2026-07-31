@@ -56,7 +56,7 @@ export default function DashboardPage() {
                         <p className="text-[10px] text-green-100/80 font-bold uppercase tracking-widest mt-1">Smart Scan & Advisor</p>
                     </div>
                 </div>
- 
+
                 {/* Desktop Tabs Navbar (White interior, green selection) */}
                 <nav className="hidden md:flex items-center bg-white p-1.5 rounded-2xl border border-stone-250/20 shadow-inner">
                     {navigationItems.map((item) => {
@@ -66,11 +66,10 @@ export default function DashboardPage() {
                             <button
                                 key={item.name}
                                 onClick={() => setActiveTab(item.name)}
-                                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
-                                    isActive
-                                    ? 'bg-[#3FAF47] text-white shadow-sm'
-                                    : 'text-stone-600 hover:text-stone-800 hover:bg-stone-200/60'
-                                }`}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
+                                        ? 'bg-[#3FAF47] text-white shadow-sm'
+                                        : 'text-stone-600 hover:text-stone-800 hover:bg-stone-200/60'
+                                    }`}
                             >
                                 <Icon className="w-4 h-4" />
                                 {item.label}
@@ -79,14 +78,14 @@ export default function DashboardPage() {
                     })}
                 </nav>
             </header>
- 
+
             {/* Main Application Container */}
             <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 md:py-10 pb-28 md:pb-10">
                 <div className="bg-transparent rounded-none">
                     {renderActiveTab()}
                 </div>
             </main>
- 
+
             {/* Mobile Bottom Navigation Bar (White background, green active tabs) */}
             <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-stone-200 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-4 py-2 flex justify-around">
                 {navigationItems.map((item) => {
@@ -96,11 +95,10 @@ export default function DashboardPage() {
                         <button
                             key={item.name}
                             onClick={() => setActiveTab(item.name)}
-                            className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all duration-200 cursor-pointer ${
-                                isActive
-                                ? 'text-[#3FAF47] font-extrabold bg-[#3FAF47]/10'
-                                : 'text-stone-400 font-semibold hover:text-stone-700'
-                            }`}
+                            className={`flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all duration-200 cursor-pointer ${isActive
+                                    ? 'text-[#3FAF47] font-extrabold bg-[#3FAF47]/10'
+                                    : 'text-stone-400 font-semibold hover:text-stone-700'
+                                }`}
                         >
                             <Icon className={`w-5 h-5 mb-1 ${isActive ? 'scale-110' : ''}`} />
                             <span className="text-[10px] tracking-tight">{item.label}</span>

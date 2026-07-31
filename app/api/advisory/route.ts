@@ -95,7 +95,7 @@ export async function POST(req: Request) {
 
         const GEMMA_API_KEY = process.env.GEMMA_API_KEY;
         const lang = profile.language || profile.preferredLanguage || 'English';
-        
+
         let apiAdvisory = null;
 
         let profileContext = "";

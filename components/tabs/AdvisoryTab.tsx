@@ -53,7 +53,7 @@ export default function AdvisoryTab({ onSwitchTab }: AdvisoryTabProps) {
             }
             const weatherData = await weatherRes.json();
             const current = weatherData.current;
-            
+
             const summary = getWeatherDescription(current.weather_code);
             const weatherContext = {
                 summary,
@@ -161,7 +161,7 @@ export default function AdvisoryTab({ onSwitchTab }: AdvisoryTabProps) {
                         <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 opacity-10">
                             <CloudRain className="w-40 h-40" />
                         </div>
-                        
+
                         <div className="space-y-4 z-10">
                             <div>
                                 <span className="text-xs font-bold uppercase tracking-widest text-emerald-300/80">Local Weather</span>

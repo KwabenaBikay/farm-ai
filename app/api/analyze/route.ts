@@ -1,6 +1,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { NextResponse } from 'next/server';
 import { ScanResult } from '@/types';
+import { BOTANICAL_GUIDE } from '@/lib/botanical-reference';
 
 function cleanAndParseJson(text: string): any {
     try {
@@ -272,12 +273,182 @@ const mockDatabase: MockDiseaseData[] = [
             estimated_yield_loss: "5% - 15%"
         },
         affected_bounding_box: [350, 400, 650, 700]
+    },
+    {
+        crop_detected: "Mango",
+        possible_disease: "Mango Anthracnose",
+        confidence_score: "91%",
+        symptoms_observed: [
+            "Small dark brown to black circular spots on leaves",
+            "Spots merging into large, irregular necrotic lesions",
+            "Leaf tip dieback and curling of margins"
+        ],
+        detailed_explanation: "Mango Anthracnose is caused by the fungus Colletotrichum gloeosporioides. It thrives in high humidity and frequent rainfall. It affects leaves, twigs, and fruit, often causing severe crop losses if not managed. This is a local mock diagnostic.",
+        treatment_recommendations: [
+            "Spray with copper hydroxide or copper oxychloride early in the wet season.",
+            "Prune congested tree centers to improve wind aeration and sunlight penetration.",
+            "Incorporate neem oil leaf sprays to suppress secondary fungal spore activity."
+        ],
+        preventive_measures: [
+            "Clean up and burn fallen mango leaves and twigs beneath the tree canopy.",
+            "Apply organic mulch around the tree base to control weed growth and splash pathogens.",
+            "Avoid overhead irrigation; water at the root base."
+        ],
+        status: "diseased",
+        affected_areas_description: "Necrotic brown patches expanding from leaf tip and margins.",
+        environmental_factors: [
+            "Warm temperatures (24-30°C)",
+            "Frequent rainfall or heavy dew",
+            "Overly dense tree canopy restricting airflow"
+        ],
+        risk_assessment: {
+            severity: "Medium",
+            spread_potential: "High",
+            estimated_yield_loss: "15% - 35%"
+        },
+        affected_bounding_box: [200, 250, 700, 750]
+    },
+    {
+        crop_detected: "Cocoa",
+        possible_disease: "Cocoa Black Pod Leaf Blight",
+        confidence_score: "89%",
+        symptoms_observed: [
+            "Translucent yellow-brown water-soaked lesions on leaf surfaces",
+            "Lesions turning dark brown to black, starting from leaf tips",
+            "Faint white fungal spores under the leaf in high wetness"
+        ],
+        detailed_explanation: "Cocoa Black Pod (caused by Phytophthora megakarya / palmivora) manifests leaf symptoms during peak rainy seasons in West Africa. It spreads rapidly via rain splashes, causing defoliation and severe pod rot. This is a simulated local diagnostic.",
+        treatment_recommendations: [
+            "Remove and destroy infected pods and leaves showing initial symptoms.",
+            "Apply approved copper-based fungicides at regular intervals during high rain spells.",
+            "Increase shading tree pruning to allow solar radiation to reach lower cocoa branches."
+        ],
+        preventive_measures: [
+            "Practice regular weeding to reduce humidity levels inside the plantation.",
+            "Ensure proper drainage ditches are dug to prevent standing water accumulation.",
+            "Collect and compost pods and foliage residues outside the farm boundaries."
+        ],
+        status: "diseased",
+        affected_areas_description: "Necrotic blackening spreading inward from leaf tip.",
+        environmental_factors: [
+            "Frequent heavy monsoon rains",
+            "High humidity (>95%)",
+            "Dense canopy shading"
+        ],
+        risk_assessment: {
+            severity: "High",
+            spread_potential: "Very High",
+            estimated_yield_loss: "25% - 50%"
+        },
+        affected_bounding_box: [150, 200, 800, 800]
+    },
+    {
+        crop_detected: "Yam",
+        possible_disease: "Yam Anthracnose",
+        confidence_score: "88%",
+        symptoms_observed: [
+            "Small black pin-point spots on leaf veins",
+            "Blackening of leaf petioles and vines leading to dieback",
+            "Premature yellowing and leaf fall starting from lower vines"
+        ],
+        detailed_explanation: "Yam Anthracnose is caused by Colletotrichum gloeosporioides. It affects yam vines, causing black lesions that lead to vine dieback and severe tuber yield reduction. It is a major constraint for yam smallholders. This is a simulated local diagnostic.",
+        treatment_recommendations: [
+            "Spray leaves with botanical extracts like garlic or neem to suppress early fungal spreads.",
+            "Apply local wood ash to the soil around vine bases to raise soil potassium and resistance.",
+            "Uproot and burn severely blackened vines to prevent secondary contamination."
+        ],
+        preventive_measures: [
+            "Stake yams early to keep vines off the wet ground.",
+            "Use disease-free seed yams for planting.",
+            "Rotate yam crops with non-hosts like maize or cowpeas for 2-3 cycles."
+        ],
+        status: "diseased",
+        affected_areas_description: "Black spots expanding along the main veins on the heart-shaped leaf.",
+        environmental_factors: [
+            "Humid weather paired with wind-driven rain",
+            "Poor vine staking allowing leaves to touch the soil",
+            "Cultivation of susceptible local landraces"
+        ],
+        risk_assessment: {
+            severity: "High",
+            spread_potential: "High",
+            estimated_yield_loss: "30% - 60%"
+        },
+        affected_bounding_box: [180, 220, 750, 780]
+    },
+    {
+        crop_detected: "Plantain",
+        possible_disease: "Black Sigatoka",
+        confidence_score: "92%",
+        symptoms_observed: [
+            "Narrow, reddish-brown streaks parallel to leaf veins",
+            "Streaks widening into dark brown, necrotic spots with yellow halos",
+            "Large dry grey-brown necrotic areas as leaves wither"
+        ],
+        detailed_explanation: "Black Sigatoka (caused by the fungus Mycosphaerella fijiensis) is a highly destructive leaf spot disease affecting plantains and bananas in West Africa. It destroys leaf tissue, causing premature ripening and significant yield loss. This is a simulated local diagnostic.",
+        treatment_recommendations: [
+            "Deleaf (remove and burn) lower leaves that show early streaks to reduce spores.",
+            "Apply local neem-oil or mineral oil sprays directly to young foliage.",
+            "Apply potassium-rich compost to strengthen plantain shoot defenses."
+        ],
+        preventive_measures: [
+            "Maintain wide plantain spacing (e.g. 3m x 2m) to optimize aeration.",
+            "Improve drainage to avoid standing water that increases humidity.",
+            "Plant resistant hybrid cultivars developed by research institutes (e.g. IITA)."
+        ],
+        status: "diseased",
+        affected_areas_description: "Reddish-brown parallel streaks merging into dry grey patches.",
+        environmental_factors: [
+            "High humidity and leaf wetness from dew or rain",
+            "Warm temperatures (25-30°C)",
+            "Dense plantings with poor weed control"
+        ],
+        risk_assessment: {
+            severity: "High",
+            spread_potential: "Very High",
+            estimated_yield_loss: "20% - 40%"
+        },
+        affected_bounding_box: [100, 150, 900, 850]
+    },
+    {
+        crop_detected: "Cowpea",
+        possible_disease: "Cowpea Mosaic Virus",
+        confidence_score: "87%",
+        symptoms_observed: [
+            "Green-yellow mosaic mottling and leaf variegation",
+            "Leaf distortion, puckering, and blisters",
+            "Slight stunting of leaf size and plant height"
+        ],
+        detailed_explanation: "Cowpea Mosaic Virus is transmitted by beetles and aphids, as well as infected seeds. It causes mosaic mottling on leaves, stunting, and reduced pod yields. It is common in West African legume fields. This is a simulated local diagnostic.",
+        treatment_recommendations: [
+            "Apply local neem oil or soap-water sprays to control insect vectors (aphids/beetles).",
+            "Rogue (pull up and destroy) infected plants showing yellow-green mosaic patterns early.",
+            "Intercrop cowpeas with maize or sorghum to disrupt vector flights."
+        ],
+        preventive_measures: [
+            "Use certified, disease-free cowpea seed.",
+            "Control surrounding weeds that harbor beetles and aphids.",
+            "Practice strict crop rotation with cereals."
+        ],
+        status: "diseased",
+        affected_areas_description: "Variegated yellow-green mosaic spots on the trifoliate leaflets.",
+        environmental_factors: [
+            "High insect vector (aphid/beetle) populations",
+            "Late planting dates when vector populations peak",
+            "Lack of crop rotation"
+        ],
+        risk_assessment: {
+            severity: "Medium",
+            spread_potential: "Medium",
+            estimated_yield_loss: "10% - 30%"
+        },
+        affected_bounding_box: [130, 200, 850, 800]
     }
 ];
 
 function getMockResult(userProfile: any, rawBase64: string): ScanResult & { results?: any[] } {
     let cropMatchList: MockDiseaseData[] = [];
-    
+
     if (userProfile && userProfile.primaryCrops) {
         const cropsLower = String(userProfile.primaryCrops).toLowerCase();
         if (cropsLower.includes("tomato")) {
@@ -290,22 +461,32 @@ function getMockResult(userProfile: any, rawBase64: string): ScanResult & { resu
             cropMatchList = mockDatabase.filter(m => m.crop_detected === "Coffee");
         } else if (cropsLower.includes("cassava")) {
             cropMatchList = mockDatabase.filter(m => m.crop_detected === "Cassava");
+        } else if (cropsLower.includes("mango")) {
+            cropMatchList = mockDatabase.filter(m => m.crop_detected === "Mango");
+        } else if (cropsLower.includes("cocoa")) {
+            cropMatchList = mockDatabase.filter(m => m.crop_detected === "Cocoa");
+        } else if (cropsLower.includes("yam")) {
+            cropMatchList = mockDatabase.filter(m => m.crop_detected === "Yam");
+        } else if (cropsLower.includes("plantain")) {
+            cropMatchList = mockDatabase.filter(m => m.crop_detected === "Plantain");
+        } else if (cropsLower.includes("cowpea")) {
+            cropMatchList = mockDatabase.filter(m => m.crop_detected === "Cowpea");
         }
     }
-    
+
     if (cropMatchList.length === 0) {
         cropMatchList = mockDatabase;
     }
-    
+
     let hash = 0;
     const base64Str = rawBase64 || "";
     for (let i = 0; i < Math.min(base64Str.length, 1000); i++) {
         hash += base64Str.charCodeAt(i);
     }
-    
+
     const index = hash % cropMatchList.length;
     const res = cropMatchList[index];
-    
+
     let cropName = res.crop_detected;
     if (cropName === "Plant" && userProfile && userProfile.primaryCrops) {
         const cropsList = String(userProfile.primaryCrops).split(/[,;]/).map(c => c.trim()).filter(Boolean);
@@ -314,10 +495,10 @@ function getMockResult(userProfile: any, rawBase64: string): ScanResult & { resu
             cropName = cropName.charAt(0).toUpperCase() + cropName.slice(1);
         }
     }
-    
+
     const primaryBbox = res.affected_bounding_box;
     const boxes = primaryBbox.length === 4 ? [primaryBbox] : [];
-    
+
     const results = [{
         crop_detected: cropName,
         possible_disease: res.possible_disease,
@@ -331,7 +512,7 @@ function getMockResult(userProfile: any, rawBase64: string): ScanResult & { resu
         preventive_measures: res.preventive_measures,
         risk_assessment: res.risk_assessment
     }];
-    
+
     return {
         id: "mock-" + Date.now().toString() + "-" + (hash % 1000),
         timestamp: Date.now(),
@@ -380,8 +561,8 @@ export async function POST(req: Request) {
         let userProfile: { location?: string; primaryCrops?: string; soilType?: string; language?: string } | null = null;
 
         if (rawProfile) {
-            const crops = Array.isArray(rawProfile.primaryCrops) 
-                ? rawProfile.primaryCrops.join(", ") 
+            const crops = Array.isArray(rawProfile.primaryCrops)
+                ? rawProfile.primaryCrops.join(", ")
                 : (rawProfile.primaryCrops || "");
             const lang = rawProfile.language || rawProfile.preferredLanguage || "";
             userProfile = {
@@ -414,11 +595,14 @@ ${userProfile.language ? `- Preferred Language: ${userProfile.language}` : ""}
 IMPORTANT: If a Preferred Language is specified, translate all text values into that language, but keep JSON keys in English.`;
         }
 
-        const promptString = `You are an expert agronomist and plant pathologist.
+        const promptString = `You are an expert agronomist and plant pathologist specializing in West African agriculture.
 ${profileContext}
 
-Analyze this plant image.
-1. Identify the crop and possible disease.
+Use the following botanical morphology reference guide to ensure highly accurate crop and leaf identification:
+${BOTANICAL_GUIDE}
+
+Analyze the plant image.
+1. Identify the crop accurately using the botanical morphology reference guide.
 2. Provide a realistic confidence score (e.g. "85%").
 3. Pinpoint symptoms and explain them clearly.
 4. **CRITICAL FOR UI:** Identify and locate the disease areas:
@@ -426,32 +610,26 @@ Analyze this plant image.
    - **Locate multiple spots separately:** Provide an array of separate bounding boxes in 'affected_bounding_boxes'. If the leaf has multiple distinct spots/lesions, generate a separate box for each distinct spot so they are located separately.
    - **Filter small spots:** If there are many tiny disease spots scattered across the leaf, group or ignore the tiny ones and only provide bounding boxes for the larger, concentrated, and highly affected spots.
    - Return empty arrays if the plant/leaf is healthy.
-5. Provide actionable treatments and preventions.
+5. Provide actionable, low-cost treatments and preventions. Prioritize practical, organic, and locally accessible solutions in Ghana/West Africa (e.g., neem oil extract, wood ash, soap sprays, manual removal, crop rotation). Avoid proposing expensive or inaccessible imported chemical controls unless absolutely necessary.
 
 Specifically, for each detected crop/plant:
-- Pinpoint symptoms in 'symptoms_observed' and write location in 'affected_areas_description'.
-- Provide a detailed explanation in 'detailed_explanation'.
+- Pinpoint symptoms in 'symptoms_observed' (keep labels brief) and write location in 'affected_areas_description'.
+- Provide a clear, direct explanation in 'detailed_explanation' (empathetic, direct tone, formatted for fast scanning on mobile).
 - List risk assessment details (severity, spread potential, and estimated yield loss).
 - List potential environmental factors in 'environmental_factors'.
-- Provide actionable treatments in 'treatment_recommendations' and preventions in 'preventive_measures'.`;
+- Provide actionable treatments in 'treatment_recommendations' and preventions in 'preventive_measures'. Keep advice extremely concise to minimize payload size for low-bandwidth environments.`;
 
         let rawResponseText: string | null = null;
         let lastApiError: string | null = null;
 
-        // Candidate models for Google GenAI
+        // Candidate models for Google GenAI (Enforcing Gemma 4 exclusively)
         const candidateModels = [
-            process.env.GEMMA_MODEL_ID,
-            process.env.GEMMA_VISION_MODEL,
-            "gemini-3.6-flash",
-            "gemini-3.5-flash",
-            "gemini-3.5-flash-lite",
-            "gemini-3.1-flash-lite",
-            "gemini-2.5-flash-lite",
-            "gemini-2.0-flash"
-        ].filter((m, i, self) => Boolean(m) && self.indexOf(m) === i) as string[];
+            "gemma-4-31b-it",
+            "gemma-4-26b-a4b-it"
+        ];
 
         // Strategy A: Try Google GenAI SDK
-        if (apiKey.startsWith("AIzaSy") || !apiKey.startsWith("gsk_")) {
+        if (apiKey) {
             try {
                 const ai = new GoogleGenAI({ apiKey: apiKey });
 
@@ -484,8 +662,8 @@ Specifically, for each detected crop/plant:
                                                     symptoms_observed: { type: Type.ARRAY, items: { type: Type.STRING } },
                                                     affected_areas_description: { type: Type.STRING },
                                                     environmental_factors: { type: Type.ARRAY, items: { type: Type.STRING } },
-                                                    affected_bounding_box: { 
-                                                        type: Type.ARRAY, 
+                                                    affected_bounding_box: {
+                                                        type: Type.ARRAY,
                                                         items: { type: Type.INTEGER },
                                                         description: "An array of 4 integers [ymin, xmin, ymax, xmax] normalized (0-1000) representing the primary affected area."
                                                     },
@@ -530,55 +708,6 @@ Specifically, for each detected crop/plant:
             } catch (sdkError: any) {
                 console.warn("[DEBUG WARNING] GoogleGenAI SDK initialization failed:", sdkError?.message);
                 lastApiError = sdkError?.message || String(sdkError);
-            }
-        }
-
-        // Strategy B: Fallback for Hugging Face / Open-Weight / Groq Vision Router API
-        if (!rawResponseText && apiKey) {
-            try {
-                console.log("--- [DEBUG] Trying Open-Weight Gemma Vision Router API Fallback...");
-                const isGroq = apiKey.startsWith("gsk_");
-                const endpoint = isGroq 
-                    ? "https://api.groq.com/openai/v1/chat/completions"
-                    : "https://router.huggingface.co/v1/chat/completions";
-                const modelName = isGroq ? "gemma2-9b-it" : "google/gemma-4-31B-it";
-
-                const hfRes = await fetch(endpoint, {
-                    method: "POST",
-                    headers: {
-                        "Authorization": `Bearer ${apiKey}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        model: modelName,
-                        messages: [
-                            {
-                                role: "user",
-                                content: [
-                                    { type: "text", text: promptString },
-                                    { type: "image_url", image_url: { url: `data:${finalMimeType};base64,${rawBase64}` } }
-                                ]
-                            }
-                        ],
-                        temperature: 0.2,
-                        max_tokens: 1200
-                    })
-                });
-
-                if (hfRes.ok) {
-                    const hfData = await hfRes.json();
-                    const content = hfData.choices?.[0]?.message?.content;
-                    if (content) {
-                        rawResponseText = content;
-                    }
-                } else {
-                    const errBody = await hfRes.text();
-                    console.error("!!! [DEBUG ERROR] Router API call failed:", hfRes.status, errBody);
-                    lastApiError = `Router API error (${hfRes.status}): ${errBody.slice(0, 200)}`;
-                }
-            } catch (hfErr: any) {
-                console.error("!!! [DEBUG ERROR] Router API exception:", hfErr);
-                lastApiError = hfErr?.message || String(hfErr);
             }
         }
 
